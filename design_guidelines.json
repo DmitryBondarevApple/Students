@@ -1,0 +1,87 @@
+{
+  "theme_archetype": {
+    "theme": "Light",
+    "archetype": "1 (Organic & Earthy)",
+    "description": "Grounded, natural, and trustworthy. Combines the agricultural reality of cattle farming with the clinical precision of veterinary analytics."
+  },
+  "colors": {
+    "background": "#F4F5F0",
+    "foreground": "#1A1C18",
+    "primary": "#2D4739",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#A3B19B",
+    "secondary_foreground": "#1A1C18",
+    "accent": "#D8E2D1",
+    "accent_foreground": "#1A1C18",
+    "destructive": "#B4433A",
+    "destructive_foreground": "#FFFFFF",
+    "muted": "#E2E5DC",
+    "muted_foreground": "#5C6356",
+    "border": "#D5D8CF",
+    "card": "#FFFFFF",
+    "card_foreground": "#1A1C18",
+    "chart_1": "#2D4739",
+    "chart_2": "#638C70",
+    "chart_3": "#D09C3C",
+    "chart_4": "#B4433A",
+    "chart_5": "#4A6670"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Manrope",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg font-medium",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "small": "text-xs tracking-wide uppercase font-medium text-muted-foreground"
+    }
+  },
+  "spacing_and_layout": {
+    "general": "Dense but readable data density. Use 'Control Room Grid' mode for dashboards.",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "padding": "Generous internal padding for cards (p-6). Main content area needs generous top padding (pt-24) to account for fixed header.",
+    "alignment": "Left-align text and data. Center only specific empty states or errors.",
+    "radius": "Subtle roundness, max 8px (rounded-md).",
+    "shadows": "Minimal. Use 1px borders instead of shadows for default states. Hover states can use shadow-sm."
+  },
+  "components": {
+    "sidebar": "Flat, grounded. Dark (primary #2D4739) background with white text to create structural grounding. Left navigation with clear icons and active states.",
+    "top_bar": "Glassmorphism: backdrop-blur-xl bg-white/70, sticky top-0, z-50, 1px border-b border-border.",
+    "cards": "Solid white (#FFFFFF), border-border, rounded-md, p-6. No heavy shadows.",
+    "tables": "Shadcn UI tables. Compact view, text-sm, distinct hover states on rows. Left-aligned columns.",
+    "forms": "Shadcn inputs. Avoid native <input>. Use labels, descriptive placeholders. Active states must ring-2 ring-primary.",
+    "buttons": "Shadcn buttons. Primary buttons use #2D4739, text-white. Hover state must explicitly define color (hover:bg-[#1A2D23] hover:text-white).",
+    "charts": "Recharts or Shadcn charts. Use the defined chart colors.",
+    "icons": "Phosphor Icons (@phosphor-icons/react) - crisp, readable in dense interfaces."
+  },
+  "motion_interactions": {
+    "hover": "Slight lift (-translate-y-[1px]) for interactive cards, explicit color changes for buttons/links.",
+    "focus": "High contrast ring for accessibility (focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2).",
+    "transitions": "Use specific properties: transition-colors duration-200 ease-in-out or transition-transform.",
+    "loading": "Subtle skeleton loaders or crisp spinner icons. No bouncy exaggerated loaders."
+  },
+  "media_urls": {
+    "auth_background": {
+      "url": "https://images.unsplash.com/photo-1714586711562-6af87555ed59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHxjb3clMjBjYXR0bGUlMjBmYXJtJTIwc3Vubnl8ZW58MHx8fHwxNzc0OTY4NTY2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "A brown and white cow standing on top of a lush green field. Use this as a half-screen hero visual on the login/auth page to establish context."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install and use @phosphor-icons/react for all icons.",
+    "Install Google Fonts 'Manrope' (headings) and 'IBM Plex Sans' (body) and configure them in index.css.",
+    "Update tailwind.config.js and index.css with the exact colors provided in this document.",
+    "All text must meet WCAG AA contrast against its background.",
+    "All interactive elements (buttons, inputs, links) must have a data-testid attribute in kebab-case.",
+    "Dashboard must follow the 'Control Room' grid: dense, scannable, using 1px borders instead of floating shadows.",
+    "Header must use glassmorphism and remain sticky at the top.",
+    "Main application layout should consist of a persistent left sidebar and top header.",
+    "Do not use generic 'Inter' font for headings. Use Manrope.",
+    "Build Shadcn components (tables, inputs, dialogs) as the baseline but strip any heavy Vercel-like shadows. Use the solid border aesthetic.",
+    "Maintain the Russian language interface strictly as requested by the user."
+  ]
+}
