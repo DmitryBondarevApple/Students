@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Lock, Eye, EyeSlash } from '@phosphor-icons/react';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPwd, setShowPwd] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const mounted = useRef(true);
 
   if (user) return <Navigate to="/" replace />;
 
@@ -20,8 +22,12 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     const result = await login(email, password);
-    if (!result.success) setError(result.error);
-    setLoading(false);
+    if (result.success) {
+      navigate('/', { replace: true });
+    } else {
+      setError(result.error);
+      setLoading(false);
+    }
   };
 
   return (

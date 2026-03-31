@@ -28,7 +28,10 @@ api.interceptors.response.use(
         return api(error.config);
       } catch {
         localStorage.removeItem('access_token');
-        window.location.href = '/login';
+        // Only redirect if not already on login page
+        if (window.location.pathname !== '/login') {
+          window.location.href = '/login';
+        }
       }
     }
     return Promise.reject(error);
