@@ -81,13 +81,10 @@ async def update_reference(ref_id: str, data: ReferenceUpdate, request: Request)
 @router.delete("/{ref_id}")
 async def archive_reference(ref_id: str, request: Request):
     user = await get_current_user(request)
-    if user["role"] not in ("admin",):
+    if user["role"] not in ("admin", "chief_vet"):
         raise HTTPException(status_code=403, detail="Недостаточно прав")
     
-    result = await db.references.update_one(
-        {"_id": ObjectId(ref_id)},
-        {"$set": {"active": False, "updated_at": datetime.now(timezone.utc).isoformat()}}
-    )
-    if result.matched_count == 0:
+    result = await db.references.delete_one({"_id": ObjectId(ref_id)})
+    if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Запись не найдена")
-    return {"message": "Запись архивирована"}
+    return {"message": "Запись удалена"}
