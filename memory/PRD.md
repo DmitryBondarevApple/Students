@@ -40,6 +40,7 @@ VetControl — облачная информационная система дл
 - [x] Audit logging for events
 - [x] Auto-seeding demo data on startup
 - [x] MongoDB indexes
+- [x] References: full edit + delete (not just archive)
 
 ### Frontend
 - [x] Login page with hero image

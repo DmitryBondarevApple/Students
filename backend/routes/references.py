@@ -66,25 +66,35 @@ async def update_reference(ref_id: str, data: ReferenceUpdate, request: Request)
     if user["role"] not in ("admin", "chief_vet"):
         raise HTTPException(status_code=403, detail="Недостаточно прав")
     
+    try:
+        oid = ObjectId(ref_id)
+    except Exception:
+        raise HTTPException(status_code=404, detail="Запись не найдена")
+    
     update_data = {k: v for k, v in data.model_dump().items() if v is not None}
     if not update_data:
         raise HTTPException(status_code=400, detail="Нет данных")
     
     update_data["updated_at"] = datetime.now(timezone.utc).isoformat()
-    result = await db.references.update_one({"_id": ObjectId(ref_id)}, {"$set": update_data})
+    result = await db.references.update_one({"_id": oid}, {"$set": update_data})
     if result.matched_count == 0:
         raise HTTPException(status_code=404, detail="Запись не найдена")
     
-    ref = await db.references.find_one({"_id": ObjectId(ref_id)})
+    ref = await db.references.find_one({"_id": oid})
     return serialize_ref(ref)
 
 @router.delete("/{ref_id}")
-async def archive_reference(ref_id: str, request: Request):
+async def delete_reference(ref_id: str, request: Request):
     user = await get_current_user(request)
     if user["role"] not in ("admin", "chief_vet"):
         raise HTTPException(status_code=403, detail="Недостаточно прав")
     
-    result = await db.references.delete_one({"_id": ObjectId(ref_id)})
+    try:
+        oid = ObjectId(ref_id)
+    except Exception:
+        raise HTTPException(status_code=404, detail="Запись не найдена")
+    
+    result = await db.references.delete_one({"_id": oid})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Запись не найдена")
     return {"message": "Запись удалена"}
